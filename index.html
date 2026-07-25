@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#f5f5f7" name="theme-color"/>
+<meta content="Design, generate, export and print professional barcode labels." name="description"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<link href="assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/icon-64.png" rel="icon" sizes="64x64" type="image/png"/>
+<link href="assets/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="assets/icon-192.png" rel="apple-touch-icon"/>
+<title>Akaora Barcode Studio</title>
+<script>
+    (() => {
+      let savedTheme = '';
+      try { savedTheme = localStorage.getItem('akaoraBarcodeTheme') || ''; } catch {}
+      const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = savedTheme || preferredTheme;
+    })();
+  </script>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="dashboard-active">
+<section aria-label="Akaora Barcode Studio dashboard" class="dashboard-view" id="dashboardView">
+<aside class="dashboard-sidebar">
+<a aria-label="Akaora Barcode Studio" class="dashboard-brand" href="#dashboardTemplates" id="dashboardBrand">
+<img alt="Akaora Barcode Studio logo" src="assets/akaora-barcode-studio-logo.png"/>
+<span><strong>AKAORA</strong><small>BARCODE STUDIO</small></span>
+</a>
+<nav aria-label="Dashboard navigation" class="dashboard-nav">
+<p class="dashboard-nav-label">NAVIGATION</p>
+<button class="dashboard-nav-item active" id="dashboardAllTemplatesBtn" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.4"></rect><rect x="14" y="4" width="6" height="6" rx="1.4"></rect><rect x="4" y="14" width="6" height="6" rx="1.4"></rect><rect x="14" y="14" width="6" height="6" rx="1.4"></rect></svg></span><span>All Templates</span><span class="nav-accent"></span></button>
+<button class="dashboard-nav-item" id="dashboardProjectsBtn" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5a2 2 0 0 1 2-2h4l1.7 2H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5z"></path><path d="M4 10h16"></path></svg></span><span>My Projects</span></button>
+<p class="dashboard-nav-label">CATEGORIES</p>
+<button class="dashboard-category active" data-category="all" type="button"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"></circle><circle cx="16" cy="8" r="3"></circle><circle cx="8" cy="16" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg></span><span>All categories</span><b id="categoryCountAll">67</b></button>
+<button class="dashboard-category" data-category="retail" type="button"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg></span><span>Retail</span><b id="categoryCountRetail">0</b></button>
+<button class="dashboard-category" data-category="inventory" type="button"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7l8 4 8-4-8-4Z"></path><path d="M4 7v10l8 4 8-4V7"></path><path d="M12 11v10"></path></svg></span><span>Inventory</span><b id="categoryCountInventory">0</b></button>
+<button class="dashboard-category" data-category="warehouse" type="button"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6v10H3V10z"></path><path d="M8 20v-5h8v5"></path></svg></span><span>Warehouse</span><b id="categoryCountWarehouse">0</b></button>
+<button class="dashboard-category" data-category="boutique" type="button"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12"></path><path d="M12 7V5.8a2.8 2.8 0 1 0-5.6 0"></path><path d="M12 7V5.8a2.8 2.8 0 1 1 5.6 0"></path><path d="m6 7 6 6 6-6"></path><path d="M12 13v6"></path></svg></span><span>Boutique</span><b id="categoryCountBoutique">0</b></button>
+<button class="dashboard-category" data-category="logistics" type="button"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"></path><path d="M14 10h3l3 3v3h-6z"></path><circle cx="8" cy="18" r="1.8"></circle><circle cx="18" cy="18" r="1.8"></circle></svg></span><span>Logistics</span><b id="categoryCountLogistics">0</b></button>
+</nav>
+<div class="dashboard-sidebar-spacer"></div>
+<button class="dashboard-help-card" id="dashboardHelpCard" type="button">
+<span class="help-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.7 2.7 0 1 1 4.7 1.8c-.8.8-1.7 1.4-1.7 2.7"></path><circle cx="12" cy="16.8" r=".7" fill="currentColor" stroke="none"></circle></svg></span>
+<span><strong>Need help?</strong><small>Open the quick guide and keyboard shortcuts.</small></span>
+<span class="help-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+</button>
+<div class="dashboard-version-card">
+<img alt="" src="assets/akaora-barcode-studio-logo.png"/>
+<span><strong>Akaora Barcode Studio</strong><small>Responsive web app · v2.0</small></span>
+</div>
+</aside>
+<main class="dashboard-main">
+<header class="dashboard-header">
+<label class="dashboard-search">
+<svg class="dashboard-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+<input autocomplete="off" id="dashboardSearchInput" placeholder="Search templates..." type="search"/>
+<kbd>Ctrl + /</kbd>
+</label>
+<div class="dashboard-header-actions">
+<button aria-label="Switch theme" class="dashboard-icon-button dashboard-theme-button" id="dashboardThemeToggle" title="Switch theme" type="button"><span id="dashboardThemeIcon">☾</span></button>
+<button class="dashboard-refresh" id="dashboardRefreshBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5"></path><path d="M18.5 9A7 7 0 0 0 6.2 6.2L4 8m16 8-2.2 1.8A7 7 0 0 1 5.5 15"></path></svg><span>Refresh</span></button>
+<button aria-label="Settings" class="dashboard-icon-button" id="dashboardSettingsBtn" title="Settings" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"></path></svg></button>
+<button aria-label="Help" class="dashboard-icon-button" id="dashboardHelpBtn" title="Help" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.8 9a2.4 2.4 0 1 1 3.7 2c-1 .6-1.5 1.1-1.5 2.2M12 17h.01"></path></svg></button>
+</div>
+</header>
+<section class="dashboard-hero">
+<div class="dashboard-hero-copy">
+<span class="eyebrow">AKAORA WORKSPACE</span>
+<h1>Create Barcode Labels<br/>Like a Pro</h1>
+<p>Design, generate and print accurate retail, inventory and warehouse labels from one responsive workspace.</p>
+<div class="dashboard-hero-actions">
+<button class="dashboard-primary" id="dashboardStartBtn" type="button">Start Designing</button>
+<button class="dashboard-secondary" id="dashboardBrowseBtn" type="button">Browse Templates</button>
+</div>
+<div class="dashboard-trust-row"><span>✓ Offline ready</span><span>✓ PDF, SVG &amp; PNG</span><span>✓ A4 print sheets</span></div>
+</div>
+<div aria-hidden="true" class="dashboard-hero-art">
+<div class="hero-glow"></div>
+<div class="label-ribbon label-ribbon-back">
+<span class="mini-label"><i></i><i></i><i></i><i></i><i></i><i></i><b>AKA-1004</b></span>
+<span class="mini-label"><i></i><i></i><i></i><i></i><i></i><i></i><b>AKA-1005</b></span>
+</div>
+<div class="hero-printer">
+<div class="printer-top"><span></span><b>AKAORA</b></div>
+<div class="printer-slot"></div>
+<div class="printer-light"></div>
+<div class="printer-label"><strong>PRODUCT LABEL</strong><div class="printer-bars"></div><small>AKA-000001</small></div>
+</div>
+<div class="scan-line"></div>
+</div>
+</section>
+<section aria-labelledby="quickStartTitle" class="quick-start-section">
+<div class="dashboard-section-kicker" id="quickStartTitle">QUICK START</div>
+<div class="quick-start-grid">
+<button class="quick-start-card" data-quick-action="blank" type="button"><span class="quick-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M12 8v8M8 12h8"></path></svg></span><span><strong>Blank Design</strong><small>Start from scratch</small></span><span class="quick-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m14 7 5 5-5 5"></path></svg></span></button>
+<button class="quick-start-card" data-quick-action="a4" type="button"><span class="quick-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M9 4v16M15 4v16"></path></svg></span><span><strong>A4 Label Sheets</strong><small>Print-ready sheet presets</small></span><span class="quick-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m14 7 5 5-5 5"></path></svg></span></button>
+<button class="quick-start-card" data-quick-action="barcode" type="button"><span class="quick-icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5v14M7 5v14M10 5v14M13 5v14M17 5v14M20 5v14"></path></svg></span><span><strong>Barcode Label</strong><small>Create a standard label</small></span><span class="quick-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m14 7 5 5-5 5"></path></svg></span></button>
+<button class="quick-start-card" data-quick-action="batch" type="button"><span class="quick-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg></span><span><strong>Batch Generator</strong><small>Create serial records</small></span><span class="quick-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m14 7 5 5-5 5"></path></svg></span></button>
+<button class="quick-start-card" data-quick-action="import" type="button"><span class="quick-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M5 15v4h14v-4"></path></svg></span><span><strong>Import Product Data</strong><small>CSV, TSV, TXT or Excel</small></span><span class="quick-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m14 7 5 5-5 5"></path></svg></span></button>
+</div>
+</section>
+<section aria-labelledby="dashboardTemplatesTitle" class="dashboard-templates-section" id="dashboardTemplates">
+<div class="dashboard-templates-head">
+<div><h2 id="dashboardTemplatesTitle">All Templates <span id="dashboardTemplateResultCount">67</span></h2><p id="dashboardTemplateSummary">Professional templates ready to customise.</p></div>
+<div class="dashboard-template-controls">
+<span>Sort by</span>
+<div aria-label="Sort templates" class="sort-segmented" role="group">
+<button class="active" data-dashboard-sort="popular" type="button">Popular</button>
+<button data-dashboard-sort="recent" type="button">Recent</button>
+<button data-dashboard-sort="az" type="button">A–Z</button>
+</div>
+<div aria-label="Filter templates by orientation" class="orientation-segmented" role="group">
+<button class="active" data-dashboard-orientation="all" type="button" title="Show all templates"><span class="orientation-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="2"></rect><rect x="13" y="7" width="8" height="10" rx="2"></rect></svg></span><span>All</span></button>
+<button data-dashboard-orientation="landscape" type="button" title="Show landscape templates"><span class="orientation-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"></rect></svg></span><span>Landscape</span></button>
+<button data-dashboard-orientation="portrait" type="button" title="Show portrait templates"><span class="orientation-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"></rect></svg></span><span>Portrait</span></button>
+</div>
+<div aria-label="Template view" class="view-segmented" role="group">
+<button aria-label="Grid view" class="active" id="dashboardGridViewBtn" type="button">▦</button>
+<button aria-label="List view" id="dashboardListViewBtn" type="button">☷</button>
+</div>
+</div>
+</div>
+<div class="dashboard-template-grid" id="dashboardTemplateGrid"></div>
+<div class="dashboard-empty-state" hidden="" id="dashboardEmptyState"><strong>No templates found</strong><span>Try another search or category.</span></div>
+</section>
+</main>
+</section>
+<header class="topbar editor-only editor-titlebar">
+<div class="editor-title-left">
+<button aria-label="Back to dashboard" class="title-icon-button" id="backDashboardBtn" title="Back to dashboard" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18 9 12l6-6"></path><path d="M10 12h8"></path></svg></button>
+<a aria-label="Return to dashboard" class="editor-project-brand" href="#" id="editorHomeLink">
+<img alt="" src="assets/akaora-barcode-studio-logo.png"/>
+</a>
+<div class="editor-project-title">
+<strong id="editorDesignName">Untitled design</strong>
+<small><span id="editorCanvasSummary">70 × 40 mm</span><span class="title-separator">•</span><span class="unsaved-state" id="editorUnsavedStatus">saved locally</span></small>
+</div>
+</div>
+<div class="top-actions editor-title-actions">
+<button class="title-action title-action-with-icon" id="newDesignBtn" title="New design" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span>New</span></button>
+<button class="title-action title-action-with-icon" id="savedDesignsBtn" title="Open saved designs" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"></path><path d="M3 7V5h7l2 2"></path></svg><span>Open</span></button>
+<button class="title-action title-action-strong title-action-with-icon" id="saveDesignBtn" title="Save design (Ctrl+S)" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h12l2 2v16H5z"></path><path d="M8 3v6h8V3M8 21v-7h8v7"></path></svg><span>Save</span></button>
+<button class="title-action title-action-done title-action-with-icon" id="doneDesignBtn" title="Save and exit the designer" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></svg><span>Done</span></button>
+<button aria-label="Hide left sidebar" aria-pressed="false" class="title-icon-button sidebar-toggle-button" id="sidebarToggleBtn" title="Hide sidebar (Ctrl+Shift+B)" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path class="sidebar-toggle-arrow" d="m15 9-3 3 3 3"></path></svg></button>
+<button aria-label="Switch to dark mode" aria-pressed="false" class="title-icon-button theme-toggle" id="themeToggleBtn" title="Switch theme" type="button"><span aria-hidden="true" class="theme-toggle-icon"><svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"></path></svg></span><span class="theme-toggle-label sr-only" id="themeToggleLabel">Dark</span></button>
+<button aria-label="Studio settings" class="title-icon-button" id="editorSettingsBtn" title="Studio settings" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"></path></svg></button>
+<button aria-label="Print labels" class="title-icon-button" id="printBtn" title="Print labels" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"></path><path d="M7 14h10v7H7zM17 11h.01"></path></svg></button>
+<button class="title-action title-action-export" id="exportPdfTitleBtn" title="Export PDF" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"></path><path d="M14 2v5h5M8.5 16v-5h1.7a1.5 1.5 0 0 1 0 3H8.5m5.2 2v-5h1.2c1.6 0 2.6 1 2.6 2.5S16.5 16 14.9 16h-1.2"></path></svg><span>PDF</span></button>
+</div>
+</header>
+<nav aria-label="Application menu" class="editor-menubar editor-only" id="editorMenubar"><div class="editor-menubar-left"><div class="app-menu"><button class="app-menu-button" data-menu="file" type="button">File</button><div class="app-menu-popover" data-menu-popover="file">
+<button data-menu-action="new" type="button"><span>New Custom Design</span><kbd>Ctrl+N</kbd></button>
+<button data-menu-action="projects" type="button"><span>Open My Projects</span><kbd>Ctrl+O</kbd></button>
+<button data-menu-action="save" type="button"><span>Save</span><kbd>Ctrl+S</kbd></button>
+<button data-menu-action="save-as" type="button"><span>Save As</span><kbd>Ctrl+Shift+S</kbd></button>
+<span class="menu-separator"></span>
+<button data-menu-action="import" type="button"><span>Import Product Data</span></button>
+<button data-menu-action="export-svg" type="button"><span>Export SVG</span></button>
+<button data-menu-action="export-png" type="button"><span>Export PNG</span></button>
+<button data-menu-action="export-pdf" type="button"><span>Export PDF</span></button>
+<button data-menu-action="print" type="button"><span>Print</span><kbd>Ctrl+P</kbd></button>
+<span class="menu-separator"></span>
+<button data-menu-action="settings" type="button"><span>Settings</span></button>
+<button data-menu-action="exit" type="button"><span>Exit to Dashboard</span></button>
+</div></div><div class="app-menu"><button class="app-menu-button" data-menu="edit" type="button">Edit</button><div class="app-menu-popover" data-menu-popover="edit">
+<button data-menu-action="undo" type="button"><span>Undo</span><kbd>Ctrl+Z</kbd></button>
+<button data-menu-action="redo" type="button"><span>Redo</span><kbd>Ctrl+Y</kbd></button>
+<span class="menu-separator"></span>
+<button data-menu-action="cut" type="button"><span>Cut</span><kbd>Ctrl+X</kbd></button>
+<button data-menu-action="copy" type="button"><span>Copy</span><kbd>Ctrl+C</kbd></button>
+<button data-menu-action="paste" type="button"><span>Paste</span><kbd>Ctrl+V</kbd></button>
+<button data-menu-action="duplicate" type="button"><span>Duplicate</span><kbd>Ctrl+D</kbd></button>
+<button data-menu-action="delete" type="button"><span>Delete</span><kbd>Del</kbd></button>
+<span class="menu-separator"></span>
+<button data-menu-action="select-all" type="button"><span>Select All</span><kbd>Ctrl+A</kbd></button>
+<button data-menu-action="deselect" type="button"><span>Deselect All</span><kbd>Esc</kbd></button>
+</div></div><div class="app-menu"><button class="app-menu-button" data-menu="insert" type="button">Insert</button><div class="app-menu-popover icon-menu" data-menu-popover="insert">
+<button data-menu-action="add-text" type="button"><span class="menu-item-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 5h14M12 5v14M8 19h8"></path></svg></span><span><strong>Text Box</strong><small>Add editable text</small></span></button>
+<button data-menu-action="add-barcode" type="button"><span class="menu-item-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 5v14M7 5v14M11 5v14M13 5v14M17 5v14M20 5v14"></path></svg></span><span><strong>Barcode</strong><small>Add an independent barcode</small></span></button>
+<button data-menu-action="add-qr" type="button"><span class="menu-item-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM15 13h2v2h-2zM18 13h2v2h-2zM13 16h2v2h-2zM16 16h4v4h-4z"></path></svg></span><span><strong>QR Code</strong><small>Add a scannable QR code</small></span></button>
+<button data-menu-action="add-image" type="button"><span class="menu-item-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><circle cx="9" cy="9" r="2"></circle><path d="m4 18 5-5 4 4 3-3 4 4"></path></svg></span><span><strong>Image</strong><small>Choose one or more images</small></span></button>
+<button data-menu-action="add-shape" type="button"><span class="menu-item-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"></rect><circle cx="17.5" cy="7.5" r="3.5"></circle><path d="M4 20l4-7 4 7z"></path><path d="M15 14l4 2.5-1.5 4.5h-5L11 16.5z"></path></svg></span><span><strong>Shape</strong><small>Add rectangles, circles and more</small></span></button>
+</div></div><div class="app-menu"><button class="app-menu-button" data-menu="data-view" type="button">Data</button><div class="app-menu-popover icon-menu" data-menu-popover="data-view">
+<button data-menu-action="open-data-view" type="button"><span class="menu-item-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M3 10h18M9 4v16M15 4v16"></path></svg></span><span><strong>Data View</strong><small>View and edit every product row</small></span></button>
+<button data-menu-action="show-current-data" type="button"><span class="menu-item-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"></path></svg></span><span><strong>Current Record</strong><small>Edit the selected product fields</small></span></button>
+<button data-menu-action="open-batch-data" type="button"><span class="menu-item-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 4h12v4H6zM4 10h16v10H4zM8 14h8M8 17h5"></path></svg></span><span><strong>Batch Records</strong><small>Generate or import barcode data</small></span></button>
+<span class="menu-separator"></span>
+<button data-menu-action="import" type="button"><span class="menu-item-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"></path></svg></span><span><strong>Import Data</strong><small>CSV, TSV, TXT or Excel</small></span></button>
+<button data-menu-action="export-data-csv" type="button"><span class="menu-item-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 5h16"></path></svg></span><span><strong>Export CSV</strong><small>Download all current records</small></span></button>
+</div></div><div class="app-menu"><button class="app-menu-button" data-menu="view" type="button">View</button><div class="app-menu-popover" data-menu-popover="view">
+<button data-menu-action="toggle-grid" type="button"><span>Toggle Grid</span></button>
+<button data-menu-action="zoom-in" type="button"><span>Zoom In</span><kbd>Ctrl++</kbd></button>
+<button data-menu-action="zoom-out" type="button"><span>Zoom Out</span><kbd>Ctrl+-</kbd></button>
+<button data-menu-action="fit" type="button"><span>Fit to Workspace</span></button>
+<button data-menu-action="toggle-sidebar" type="button"><span>Hide / Show Sidebar</span><kbd>Ctrl+Shift+B</kbd></button>
+<button data-menu-action="theme" type="button"><span>Switch Theme</span></button>
+<span class="menu-separator"></span>
+<button data-menu-action="show-props" type="button"><span>Properties</span></button>
+<button data-menu-action="show-layers" type="button"><span>Layers</span></button>
+<button data-menu-action="show-data" type="button"><span>Data</span></button>
+<button data-menu-action="show-canvas" type="button"><span>Canvas</span></button>
+</div></div><div class="app-menu"><button class="app-menu-button" data-menu="layer" type="button">Layer</button><div class="app-menu-popover" data-menu-popover="layer">
+<button data-menu-action="show-selected" type="button"><span>Show Selected</span></button>
+<button data-menu-action="hide-selected" type="button"><span>Hide Selected</span></button>
+<button data-menu-action="duplicate" type="button"><span>Duplicate Selected</span></button>
+<span class="menu-separator"></span>
+<button data-menu-action="bring-front" type="button"><span>Bring to Front</span></button>
+<button data-menu-action="bring-forward" type="button"><span>Bring Forward</span></button>
+<button data-menu-action="send-backward" type="button"><span>Send Backward</span></button>
+<button data-menu-action="send-back" type="button"><span>Send to Back</span></button>
+<span class="menu-separator"></span>
+<button data-menu-action="rename-layer" type="button"><span>Rename Layer</span></button>
+<button data-menu-action="lock-layer" type="button"><span>Lock / Unlock</span></button>
+<button data-menu-action="delete" type="button"><span>Delete Selected</span></button>
+</div></div></div><div class="editor-menubar-center"><div aria-label="Editor quick controls" class="editor-menubar-tools">
+<div aria-label="Editor tools" class="editor-tools-primary top-inline" role="toolbar">
+<button class="editor-tool active" id="editorSelectToolBtn" title="Select and move layers" type="button"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 4 12 8-5.5 1.3L13.5 20 10 21l-2-7.2L5 4z"></path></svg></span><small>Select</small></button>
+<button class="editor-tool" id="editorHandToolBtn" title="Pan the workspace" type="button"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 11V6a1.5 1.5 0 0 1 3 0v5"></path><path d="M11 11V4.8a1.5 1.5 0 0 1 3 0V11"></path><path d="M14 11V6.2a1.5 1.5 0 0 1 3 0V12"></path><path d="M17 11.5a1.5 1.5 0 0 1 3 0v2.8c0 3.7-2.5 6.7-6.2 6.7h-1.9a5.9 5.9 0 0 1-5.4-3.4l-2-4.3a1.5 1.5 0 1 1 2.7-1.2l1.3 2.4V9.6a1.5 1.5 0 0 1 3 0V11"></path></svg></span><small>Hand</small></button>
+<input accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden="" id="customImageInput" multiple="" type="file"/>
+<span class="tool-divider"></span>
+<button class="editor-tool compact" id="deleteSelectedLayerBtn" title="Delete selected layers" type="button"><span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"></path></svg></span><small>Delete</small></button>
+<button class="editor-tool compact" id="resetLayoutBtn" title="Reset selected template layout" type="button"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg></span><small>Reset</small></button>
+</div>
+<div class="workspace-status editor-live-status"><span class="status-dot"></span><span id="statusText">Live preview</span></div>
+<div class="editor-tools-secondary top-inline">
+<button aria-pressed="true" class="editor-icon-tool active" id="toggleGridBtn" title="Show or hide grid" type="button">#</button>
+<div aria-label="Zoom controls" class="segmented editor-zoom">
+<button id="zoomOutBtn" title="Zoom out" type="button">−</button><span id="zoomValue">100%</span><button id="zoomInBtn" title="Zoom in" type="button">+</button>
+</div>
+<button class="editor-icon-tool" id="downloadSvgBtn" title="Download SVG" type="button">SVG</button>
+<button class="editor-icon-tool" id="downloadPngBtn" title="Download PNG" type="button">PNG</button>
+</div>
+</div></div><div aria-hidden="true" class="editor-menubar-right"></div></nav>
+<main class="app-shell editor-only">
+<aside class="sidebar left-panel">
+<nav aria-label="Barcode Studio sections" class="tabs">
+<button class="tab active icon-tab" data-panel="products" type="button" aria-label="Products" title="Products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h18M6 7.5V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1.5M5 7.5h14v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM10 11h4"/></svg></button>
+<button class="tab icon-tab" data-panel="templates" type="button" aria-label="Templates" title="Templates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
+<button class="tab icon-tab" data-panel="data" type="button" aria-label="Details" title="Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12M6 10h12M6 15h8M6 19h6"/></svg></button>
+<button class="tab icon-tab" data-panel="batch" type="button" aria-label="Batch" title="Batch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+<button class="tab icon-tab" data-panel="print" type="button" aria-label="Print" title="Print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4M6 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1"></path><path d="M7 14h10v6H7zM17 11h.01"></path></svg></button>
+</nav>
+<section class="panel active" id="panel-products">
+<div class="panel-heading">
+<div><h2>Barcode labels</h2><p>Enter products, generate codes, then preview, export or print an aligned A4 sheet.</p></div>
+<span class="count" id="productCountBadge">1</span>
+</div>
+<div class="card section-card">
+<div class="form-grid">
+<label class="full">Sheet title<input id="sheetTitleInput" value="Akaora Barcode Sheet"/></label>
+<label>Barcode type
+              <select id="productBarcodeType">
+<option value="code128">Code 128</option>
+<option value="ean13">EAN-13</option>
+<option value="upca">UPC-A</option>
+<option value="qr">QR Code</option>
+</select>
+</label>
+<label>Shop name<input id="productShopName" value="Akaora Workspace"/></label>
+<label class="full">Barcode products
+              <textarea id="productLinesInput" rows="8" spellcheck="false">Akaora Workspace | AKA-000001 | ₹499 | AKA-001 | Akaora Workspace</textarea>
+</label>
+</div>
+<p class="helper">One product per line: Product name | Barcode | Price | SKU | Shop name</p>
+<div class="switch-row">
+<div><strong>Bulk mode</strong><span>Use one line per barcode or product.</span></div>
+<label class="switch"><input checked="" id="bulkModeInput" type="checkbox"/><span></span></label>
+</div>
+<div class="switch-row">
+<div><strong>Random barcode generation</strong><span>Create valid codes from the defaults below.</span></div>
+<label class="switch"><input id="randomModeInput" type="checkbox"/><span></span></label>
+</div>
+</div>
+<div class="card section-card">
+<div class="section-title-row"><h3>Product defaults and random generation</h3><span class="mini-status" id="randomStatus">Ready</span></div>
+<div class="form-grid three">
+<label>Random count<input id="randomCountInput" max="500" min="1" type="number" value="10"/></label>
+<label>Starting number<input id="randomStartInput" min="0" type="number" value="1"/></label>
+<label>Default price<input id="defaultPriceInput" value="₹499"/></label>
+<label>Default SKU<input id="defaultSkuInput" value="SKU"/></label>
+<label>Prefix / style start<input id="randomPrefixInput" value="AKA-"/></label>
+<label>Suffix<input id="randomSuffixInput" value=""/></label>
+<label class="full">Footer text<input id="footerTextInput" value="Generated by Akaora Barcode Studio"/></label>
+</div>
+<label class="check-row"><input checked="" id="showBarcodeNumberProduct" type="checkbox"/> Show barcode number</label>
+</div>
+<div class="action-grid action-card-grid">
+<label class="button subtle file-action action-card-button" for="productImportInput">
+  <span class="action-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"></path><path d="m7.5 9.5 4.5 4.5 4.5-4.5"></path><path d="M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"></path></svg></span>
+  <span class="action-card-content"><strong>Import CSV / Excel</strong><small>Bring product data from CSV or spreadsheet files</small></span>
+</label>
+<input accept=".csv,.tsv,.txt,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden="" id="productImportInput" type="file"/>
+<button class="button subtle action-card-button" id="generateRandomBtn" type="button">
+  <span class="action-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15 21 21"></path><path d="M4 4l5 5"></path></svg></span>
+  <span class="action-card-content"><strong>Generate random</strong><small>Create sample barcode products instantly</small></span>
+</button>
+<button class="button subtle action-card-button" id="copyProductDataBtn" type="button">
+  <span class="action-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><rect x="4" y="4" width="11" height="11" rx="2"></rect></svg></span>
+  <span class="action-card-content"><strong>Copy data</strong><small>Copy current product rows for reuse anywhere</small></span>
+</button>
+</div>
+</section>
+<section class="panel" id="panel-templates">
+<div class="panel-heading">
+<div><h2>Template library</h2><p>The original collection plus 50+ stylish, colourful and fully editable barcode templates.</p></div>
+<span class="count" id="templateCount">67</span>
+</div>
+<div class="template-grid" id="templateGrid"></div>
+</section>
+<section class="panel" id="panel-data">
+<div class="panel-heading"><div><h2>Editable content</h2><p>Every change updates the selected label immediately.</p></div></div>
+<div class="form-grid">
+<label>Template title<input id="titleInput" value="PRODUCT NAME"/></label>
+<label>Template subtitle<input id="subtitleInput" value="ITEM NO."/></label>
+<label>Brand / store<input id="brandInput" value="AKAORA WORKSPACE"/></label>
+<label>Product / item name<input id="productInput" value="Akaora Workspace"/></label>
+<label>Item number<input id="itemInput" value="ITM-9001"/></label>
+<label>SKU / product code<input id="skuInput" value="AKA-001"/></label>
+<label>Barcode value<input id="valueInput" value="AKA-000001"/></label>
+<label>Barcode type
+            <select id="typeInput">
+<option value="code128">Code 128</option>
+<option value="ean13">EAN-13</option>
+<option value="upca">UPC-A</option>
+<option value="qr">QR Code</option>
+</select>
+</label>
+<label>Price<input id="priceInput" value="₹499"/></label>
+<label>Size<input id="sizeInput" value="M"/></label>
+<label>Colour<input id="colorInput" value="Black"/></label>
+<label>Batch / lot number<input id="batchInput" value="BCH-2026-001"/></label>
+<label>Country / origin<input id="countryInput" value="Made in India"/></label>
+<label>Status / message<input id="statusInput" value="QC PASSED"/></label>
+<label class="full">Description<textarea id="descriptionInput" rows="3">Professional barcode label</textarea></label>
+<label class="full">Footer note<input id="noteInput" value="Generated by Akaora Barcode Studio"/></label>
+</div>
+</section>
+<section class="panel" id="panel-batch">
+<div class="panel-heading"><div><h2>Batch records</h2><p>Create a serial sequence or import structured data.</p></div></div>
+<div class="card compact">
+<h3>Generate sequence</h3>
+<div class="form-grid two">
+<label>Prefix<input id="sequencePrefix" value="SKU-"/></label>
+<label>Start<input id="sequenceStart" min="0" type="number" value="1001"/></label>
+<label>Count<input id="sequenceCount" max="500" min="1" type="number" value="12"/></label>
+<label>Digits<input id="sequenceDigits" max="12" min="1" type="number" value="6"/></label>
+</div>
+<button class="button primary wide" id="generateSequenceBtn" type="button">Generate records</button>
+</div>
+<div class="card compact">
+<h3>Import CSV</h3>
+<p class="helper">Columns can include value, product, item, sku, price, brand, size, color, batch, country, description, note, status and type.</p>
+<label class="file-drop" for="csvInput"><strong>Choose CSV file</strong><span>or drag it here</span></label>
+<input accept=".csv,text/csv" hidden="" id="csvInput" type="file"/>
+<button class="button subtle wide" id="downloadSampleBtn" type="button">Download sample CSV</button>
+</div>
+<div class="records-header"><strong>Records</strong><button class="link-button" id="clearRecordsBtn" type="button">Clear</button></div>
+<div class="records-list" id="recordsList"><div class="empty">No batch records yet.</div></div>
+</section>
+<section class="panel" id="panel-print">
+<div class="panel-heading"><div><h2>Print barcode sheet</h2><p>Configure the A4 layout, optional images and visible fields.</p></div></div>
+<div class="form-grid">
+<label class="full">Label style<select id="labelStyleInput"></select></label>
+<label>Printer / paper
+            <select id="printMediaInput">
+<option selected="" value="a4">A4 sheet</option>
+<option value="a5">A5 sheet</option>
+<option value="thermal58">Thermal 58 mm</option>
+<option value="thermal88">Thermal 88 mm</option>
+<option value="custom">Other / custom</option>
+</select>
+</label>
+<label>Preset / labels per page
+            <select id="labelsPerPageInput">
+<option value="12">12 labels</option>
+<option value="18">18 labels</option>
+<option selected="" value="24">24 labels</option>
+<option value="30">30 labels</option>
+<option value="40">40 labels</option>
+<option value="custom">Custom grid</option>
+</select>
+</label>
+<label>Copies per product
+            <select id="copiesPerProductInput">
+<option value="1">1 copy</option><option value="2">2 copies</option><option value="3">3 copies</option><option value="4">4 copies</option><option value="5">5 copies</option><option value="10">10 copies</option>
+</select>
+</label>
+</div>
+<p class="helper" id="printMediaHelper">Choose your target paper or printer. Akaora Barcode Studio will suggest the best fit automatically.</p>
+<div class="switch-row asset-row">
+<div><strong>Show shop logo</strong><span>Logo is embedded into exports and printouts.</span></div>
+<label class="switch"><input id="showLogoInput" type="checkbox"/><span></span></label>
+</div>
+<div class="asset-picker">
+<span id="logoFileName">No logo selected</span><label class="link-button file-link" for="logoInput">Choose</label>
+<input accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden="" id="logoInput" type="file"/>
+</div>
+<div class="switch-row asset-row">
+<div><strong>Show product thumbnail</strong><span>Add the selected product image to labels.</span></div>
+<label class="switch"><input id="showThumbnailInput" type="checkbox"/><span></span></label>
+</div>
+<div class="asset-picker">
+<span id="thumbnailFileName">No product image selected</span><label class="link-button file-link" for="thumbnailInput">Choose</label>
+<input accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden="" id="thumbnailInput" type="file"/>
+</div>
+<div aria-label="Optional print fields" class="field-chips">
+<label><input checked="" id="includePriceInput" type="checkbox"/><span>Price</span></label>
+<label><input checked="" id="includeShopInput" type="checkbox"/><span>Shop name</span></label>
+<label><input checked="" id="includeSkuInput" type="checkbox"/><span>SKU</span></label>
+</div>
+<div class="print-grid-details">
+<div class="form-grid two">
+<label>Label width (mm)<input id="labelWidth" max="200" min="20" step="0.1" type="number" value="63"/></label>
+<label>Label height (mm)<input id="labelHeight" max="150" min="12" step="0.1" type="number" value="32"/></label>
+<label>Columns<input id="printColumns" max="6" min="1" type="number" value="3"/></label>
+<label>Rows<input id="printRows" max="12" min="1" type="number" value="8"/></label>
+<label>Gap (mm)<input id="printGap" max="20" min="0" step="0.5" type="number" value="2"/></label>
+<label>Total copies<input id="printCopies" max="200" min="1" type="number" value="1"/></label>
+</div>
+<label class="check-row"><input checked="" id="showCutLines" type="checkbox"/> Show cut guides</label>
+<label class="check-row"><input checked="" id="fillWithRecords" type="checkbox"/> Fill with product records</label>
+</div>
+<div class="action-grid print-actions">
+<button class="button primary" id="previewSheetBtn" type="button">Preview</button>
+<button class="button primary" id="exportPdfBtn" type="button">Export PDF</button>
+<button class="button subtle" id="openPrintBtn" type="button">Print</button>
+</div>
+<div class="print-recommendation" id="printRecommendation">
+  <strong id="printRecommendationTitle">Best fit suggestion</strong>
+  <p id="printRecommendationText">A4 sheet is a great starting point for barcode sheets. Adjust the dimensions and layout to match your labels.</p>
+  <small id="printRecommendationMeta">Current output: 24 labels on A4.</small>
+</div>
+</section>
+</aside>
+<section class="workspace">
+<div class="canvas-area grid-enabled" id="canvasArea">
+<div class="canvas-drop-overlay" id="canvasDropOverlay"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 15v5h16v-5"></path></svg><strong>Drop images, text or product data</strong><span>Images become editable layers. CSV, TSV and Excel files are imported.</span></div>
+<div class="canvas-hint">Double-click text to edit directly. Click empty space to deselect.</div>
+<div class="label-stage" id="labelStage"><div aria-label="Editable barcode label preview" class="preview-mount" id="previewMount"></div></div>
+</div>
+<div class="bottom-strip">
+<div><strong id="selectedTemplateName">Product Header</strong><span id="labelDimensionsText">63 × 32 mm</span></div>
+<div class="validation" id="validationMessage">Code 128 supports letters and numbers.</div>
+</div>
+</section>
+<aside class="sidebar right-panel">
+<nav aria-label="Inspector sections" class="inspector-tabs">
+<button class="active" data-inspector-panel="props" type="button"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16"></path><path d="M4 12h10"></path><path d="M4 17h16"></path><circle cx="17" cy="12" r="2.2"></circle><circle cx="9" cy="7" r="2.2"></circle><circle cx="13" cy="17" r="2.2"></circle></svg></span>Props</button>
+<button data-inspector-panel="layers" type="button"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 4 8 4-8 4-8-4 8-4Z"></path><path d="m4 12 8 4 8-4"></path><path d="m4 16 8 4 8-4"></path></svg></span>Layers</button>
+<button data-inspector-panel="data" type="button"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18"></path><path d="M8 5v14"></path><path d="M14 5v14"></path></svg></span>Data</button>
+<button data-inspector-panel="canvas" type="button"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 3v4"></path><path d="M16 3v4"></path><path d="M8 19v2"></path><path d="M16 19v2"></path></svg></span>Canvas</button>
+<button data-inspector-panel="assets" type="button"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 9.8 8.1 4.3 8.7l4.1 3.7-1.2 5.4L12 15l4.8 2.8-1.2-5.4 4.1-3.7-5.5-.6L12 3Z"></path><path d="M4 20h16"></path></svg></span>Assets</button>
+</nav>
+<div class="inspector-panel active" id="inspector-props">
+<div class="inspector-heading"><div><h2>Properties</h2><p>Edit the selected element or overall label.</p></div><span class="inspector-badge" id="selectedLayerBadge">None</span></div>
+<section class="property-section selected-section">
+<label>Selected layer<select id="layerSelect"><option value="">Select a layer</option></select></label>
+<div class="custom-text-editor hidden" id="selectedTextRow">
+<label id="selectedTextValueLabel">Text value<input id="selectedTextInput"/></label>
+<div class="typography-section-title"><span>Typography</span><small>Font, size and colour</small></div>
+<label>Font style<select id="selectedFontFamilyInput">
+<option value="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">System UI</option>
+<option value="Arial, Helvetica, sans-serif">Arial</option>
+<option value="Helvetica, Arial, sans-serif">Helvetica</option>
+<option value="Verdana, Geneva, sans-serif">Verdana</option>
+<option value="'Trebuchet MS', Arial, sans-serif">Trebuchet MS</option>
+<option value="Tahoma, Geneva, sans-serif">Tahoma</option>
+<option value="Georgia, 'Times New Roman', serif">Georgia</option>
+<option value="'Times New Roman', Times, serif">Times New Roman</option>
+<option value="Garamond, Georgia, serif">Garamond</option>
+<option value="'Courier New', Courier, monospace">Courier New</option>
+<option value="Impact, Haettenschweiler, sans-serif">Impact</option>
+<option value="'Brush Script MT', cursive">Brush Script</option>
+</select></label>
+<div class="typography-grid">
+<label>Size<input id="selectedFontSizeInput" min="8" max="240" step="1" type="number" value="38"/></label>
+<label>Weight<select id="selectedFontWeightInput"><option value="300">Light</option><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semi Bold</option><option value="700">Bold</option><option value="800">Extra Bold</option><option value="900">Black</option></select></label>
+<label>Colour<input id="selectedFontColorInput" type="color" value="#111111"/></label>
+<label>Spacing<input id="selectedLetterSpacingInput" min="-5" max="30" step="0.5" type="number" value="0"/></label>
+</div>
+<div class="text-style-buttons" role="group" aria-label="Text styling">
+<button id="selectedTextBoldBtn" type="button" aria-pressed="false" title="Bold"><strong>B</strong></button>
+<button id="selectedTextItalicBtn" type="button" aria-pressed="false" title="Italic"><em>I</em></button>
+<button id="selectedTextUnderlineBtn" type="button" aria-pressed="false" title="Underline"><u>U</u></button>
+<button id="resetTextStyleBtn" type="button" title="Reset typography"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg></button>
+</div>
+</div>
+<div class="custom-barcode-editor hidden" id="selectedBarcodeEditor">
+<label>Barcode value<input id="selectedBarcodeValueInput"/></label>
+<label>Format<select id="selectedBarcodeTypeInput"><option value="code128">Code 128</option><option value="ean13">EAN-13</option><option value="upca">UPC-A</option><option value="qr">QR Code</option></select></label>
+<div class="color-field-row"><label>Bars<input id="selectedBarcodeColorInput" type="color" value="#111111"/></label><label>Gradient<input id="selectedBarcodeColor2Input" type="color" value="#ff7a00"/></label></div>
+<label class="check-row"><input id="selectedBarcodeGradientInput" type="checkbox"/> Gradient barcode</label>
+<label class="check-row"><input checked="" id="selectedBarcodeShowValueInput" type="checkbox"/> Show barcode number</label>
+</div>
+<div class="custom-shape-editor hidden" id="selectedShapeEditor">
+<label>Shape type<select id="selectedShapeTypeInput"><option value="rect">Rectangle</option><option value="roundRect">Rounded rectangle</option><option value="circle">Circle</option><option value="ellipse">Ellipse</option><option value="triangle">Triangle</option><option value="diamond">Diamond</option><option value="hexagon">Hexagon</option><option value="star">Star</option><option value="line">Line</option></select></label>
+<div class="color-field-row"><label>Fill<input id="selectedShapeFillInput" type="color" value="#0a84ff"/></label><label>Border<input id="selectedShapeStrokeInput" type="color" value="#111111"/></label></div>
+<div class="position-grid"><label>Border width<input id="selectedShapeStrokeWidthInput" min="0" max="20" step="1" type="number" value="3"/></label><label>Corner radius<input id="selectedShapeRadiusInput" min="0" max="80" step="1" type="number" value="18"/></label></div>
+<label class="check-row"><input checked="" id="selectedShapeFilledInput" type="checkbox"/> Fill shape</label>
+</div>
+<div class="custom-asset-editor hidden" id="selectedAssetEditor">
+<div class="typography-section-title"><span>Asset style</span><small>Customise the selected asset</small></div>
+<label>Asset text<input id="selectedAssetTextInput" maxlength="40"/></label>
+<div class="color-field-row"><label>Primary<input id="selectedAssetPrimaryInput" type="color" value="#0a84ff"/></label><label>Secondary<input id="selectedAssetSecondaryInput" type="color" value="#111111"/></label></div>
+</div>
+<div class="position-grid position-grid-five">
+<label>X<input id="layerXNumber" step="1" type="number" value="0"/></label>
+<label>Y<input id="layerYNumber" step="1" type="number" value="0"/></label>
+<label>Scale %<input id="layerScaleNumber" max="400" min="20" step="1" type="number" value="100"/></label>
+<label>Width %<input id="layerScaleXNumber" max="500" min="10" step="1" type="number" value="100"/></label>
+<label>Height %<input id="layerScaleYNumber" max="500" min="10" step="1" type="number" value="100"/></label>
+</div>
+<div class="properties layer-controls advanced-sliders">
+<label>Horizontal position<input id="layerXInput" max="350" min="-350" type="range" value="0"/><output id="layerXOutput">0</output></label>
+<label>Vertical position<input id="layerYInput" max="250" min="-250" type="range" value="0"/><output id="layerYOutput">0</output></label>
+<label>Layer scale<input id="layerScaleInput" max="400" min="20" type="range" value="100"/><output id="layerScaleOutput">100%</output></label>
+<label>Horizontal stretch<input id="layerScaleXInput" max="500" min="10" type="range" value="100"/><output id="layerScaleXOutput">100%</output></label>
+<label>Vertical stretch<input id="layerScaleYInput" max="500" min="10" type="range" value="100"/><output id="layerScaleYOutput">100%</output></label>
+<label class="check-row"><input checked="" id="layerVisibleInput" type="checkbox"/> Layer visible</label>
+</div>
+<div class="two-buttons">
+<button class="button subtle" id="resetLayerBtn" type="button">Reset layer</button>
+<button class="button subtle" id="centerLayerBtn" type="button">Center offsets</button>
+</div>
+</section>
+<section class="property-section">
+<h3>Label appearance</h3>
+<div class="properties">
+<div class="color-field-row"><label>Accent<input id="accentColorInput" type="color" value="#111111"/></label><label>Background<input id="backgroundColorInput" type="color" value="#ffffff"/></label><label>Text<input id="textColorInput" type="color" value="#111111"/></label></div>
+<label>Corner radius<input id="radiusInput" max="40" min="0" type="range" value="18"/><output id="radiusOutput">18</output></label>
+<label>Global text scale<input id="textScaleInput" max="140" min="70" type="range" value="100"/><output id="textScaleOutput">100%</output></label>
+<label>Barcode scale<input id="barcodeScaleInput" max="180" min="65" type="range" value="100"/><output id="barcodeScaleOutput">100%</output></label>
+<div class="color-field-row"><label>Barcode<input id="barcodeColorInput" type="color" value="#111111"/></label><label>Gradient<input id="barcodeColor2Input" type="color" value="#ff7a00"/></label></div>
+<label class="check-row"><input id="colorfulBarcodeInput" type="checkbox"/> Colourful barcode</label>
+<label class="check-row"><input checked="" id="showValueInput" type="checkbox"/> Show barcode number</label>
+<label class="check-row"><input checked="" id="showBorderInput" type="checkbox"/> Show outer border</label>
+<label class="check-row"><input id="highContrastInput" type="checkbox"/> Pure black print mode</label>
+</div>
+</section>
+<div class="card export-card">
+<h3>Export current label</h3>
+<p>SVG remains vector sharp. PNG exports at 300 DPI.</p>
+<div class="button-stack"><button class="button primary" id="exportSvgSideBtn" type="button">Download SVG</button><button class="button subtle" id="exportPngSideBtn" type="button">Download PNG</button></div>
+</div>
+</div>
+<div class="inspector-panel" id="inspector-layers">
+<div class="inspector-heading"><div><h2>Layers</h2><p>Drag layers to reorder them. The first layer is displayed on top.</p></div></div>
+<div class="layer-organizer-toolbar" role="toolbar" aria-label="Layer organization controls">
+<button id="layerToFrontBtn" type="button" title="Bring to front" aria-label="Bring selected layers to front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM4 4h10v10M10 10h10v10"/></svg></button>
+<button id="layerForwardBtn" type="button" title="Bring forward" aria-label="Bring selected layers forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM12 3v7M9 6l3-3 3 3"/></svg></button>
+<button id="layerBackwardBtn" type="button" title="Send backward" aria-label="Send selected layers backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM12 21v-7M9 18l3 3 3-3"/></svg></button>
+<button id="layerToBackBtn" type="button" title="Send to back" aria-label="Send selected layers to back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM4 4h10v10M10 10h10v10"/><path d="M4 20h16"/></svg></button>
+<span class="layer-toolbar-separator" aria-hidden="true"></span>
+<button id="renameLayerBtn" type="button" title="Rename layer" aria-label="Rename selected layer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16zM13 7l4 4"/></svg></button>
+<button id="lockLayerBtn" type="button" title="Lock or unlock layer" aria-label="Lock or unlock selected layers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
+</div>
+<div class="layer-organizer-hint">Drag using the handle • Ctrl/⌘ selects multiple layers</div>
+<div class="editor-layers-list organized-layers" id="editorLayersList"></div>
+</div>
+<div class="inspector-panel" id="inspector-data">
+<div class="inspector-heading"><div><h2>Data</h2><p>Update the most-used barcode fields directly.</p></div></div>
+<div class="inspector-form">
+<label>Product<input id="inspectorProductInput"/></label>
+<label>Barcode value<input id="inspectorBarcodeInput"/></label>
+<label>Barcode format<select id="inspectorTypeInput"><option value="code128">Code 128</option><option value="ean13">EAN-13</option><option value="upca">UPC-A</option></select></label>
+<label>SKU<input id="inspectorSkuInput"/></label>
+<label>Price<input id="inspectorPriceInput"/></label>
+<label>Brand<input id="inspectorBrandInput"/></label>
+<button class="button primary wide" id="openDataViewBtn" type="button">Open Data View</button><button class="button subtle wide" id="openFullDetailsBtn" type="button">Open all data fields</button>
+<button class="button subtle wide" id="openBatchPanelBtn" type="button">Open batch generator</button>
+</div>
+</div>
+<div class="inspector-panel" id="inspector-canvas">
+<div class="inspector-heading"><div><h2>Canvas</h2><p>Control label dimensions and editor grid.</p></div></div>
+<div class="inspector-form two-column">
+<label>Width (mm)<input id="inspectorWidthInput" max="200" min="20" step="0.1" type="number"/></label>
+<label>Height (mm)<input id="inspectorHeightInput" max="150" min="12" step="0.1" type="number"/></label>
+<label>Grid size<input id="inspectorGridSizeInput" max="60" min="8" step="1" type="number" value="20"/></label>
+<label>Canvas background<input id="inspectorBackgroundInput" type="color" value="#ffffff"/></label>
+</div>
+<label class="switch-row inspector-switch"><span><strong>Show editor grid</strong><small>Display the alignment grid behind the label.</small></span><label class="switch"><input checked="" id="inspectorGridToggle" type="checkbox"/><span></span></label></label>
+<button class="button subtle wide" id="fitCanvasBtn" type="button">Fit label to workspace</button>
+</div>
+<div class="inspector-panel" id="inspector-assets">
+<div class="inspector-heading"><div><h2>Drag &amp; Drop Assets</h2><p>Drag a predefined asset onto the label or click it to insert.</p></div><span class="inspector-badge" id="assetLibraryCount">12</span></div>
+<label class="asset-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="assetSearchInput" type="search" placeholder="Search assets..."/></label>
+<div class="asset-library-grid" id="assetLibraryGrid"></div>
+<p class="asset-library-help">Drag assets directly to the canvas. Every asset becomes an editable, resizable layer.</p>
+</div>
+</aside>
+</main>
+<dialog class="projects-dialog" id="savedDialog">
+<div class="dialog-head"><div><h2>My Projects</h2><p>Continue every recent project from exactly where you left it.</p></div><button aria-label="Close" class="icon-button" id="closeSavedDialogBtn" type="button">×</button></div>
+<div class="project-dialog-toolbar"><label><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="projectSearchInput" placeholder="Search projects..." type="search"/></label><button class="button primary" id="newProjectDialogBtn" type="button">New Design</button></div>
+<div class="saved-list project-library" id="savedDesignsList"></div>
+</dialog>
+<dialog class="sheet-dialog" id="sheetDialog">
+<div class="dialog-head"><div><h2 id="sheetDialogTitle">A4 label preview</h2><p id="sheetDialogMeta">24 labels</p></div><button aria-label="Close" class="icon-button" id="closeSheetDialogBtn" type="button">×</button></div>
+<div class="sheet-preview-wrap"><div class="sheet-preview" id="sheetPreview"></div></div>
+<div class="dialog-actions">
+<button class="button subtle" id="sheetPrintBtn" type="button">Print</button>
+<button class="button primary" id="sheetPdfBtn" type="button">Export PDF</button>
+</div>
+</dialog>
+<dialog class="help-dialog" id="helpDialog">
+<div class="dialog-head"><div><h2>Akaora Barcode Studio Help</h2><p>Get product guidance or contact Akaora Technologies directly.</p></div><button aria-label="Close" class="icon-button" id="closeHelpDialogBtn" type="button">×</button></div>
+<div class="help-dialog-grid">
+<article><strong>Design labels</strong><p>Choose a template, edit layers, add barcodes, drag images, and export professional files.</p></article>
+<article><strong>Data and batch tools</strong><p>Use Data View for multiple products, or import CSV, TSV, TXT and Excel files.</p></article>
+<article><strong>Touch gestures</strong><p>Pinch with two fingers on the label canvas to zoom in or out. Drag layers with one finger.</p></article>
+<article><strong>Keyboard shortcuts</strong><p><kbd>Ctrl/⌘ + S</kbd> save · <kbd>Ctrl/⌘ + P</kbd> print · <kbd>Delete</kbd> permanently removes a selected layer.</p></article>
+</div>
+<div aria-label="Akaora Technologies support contacts" class="support-contact-grid">
+<a href="tel:+919760505628"><span class="support-contact-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6.5 3h3l1.5 5-2 1.5a15 15 0 0 0 5.5 5.5l1.5-2 5 1.5v3A2.5 2.5 0 0 1 18.5 21C10 20.5 3.5 14 3 5.5A2.5 2.5 0 0 1 5.5 3Z"></path></svg></span><span><strong>Call support</strong><small>+91 9760505628</small></span></a>
+<a href="mailto:akaoratechnologies@gmail.com"><span class="support-contact-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m4 7 8 6 8-6"></path></svg></span><span><strong>Email support</strong><small>akaoratechnologies@gmail.com</small></span></a>
+<a href="https://www.akaoratechnologies.in" rel="noopener noreferrer" target="_blank"><span class="support-contact-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></span><span><strong>Official website</strong><small>www.akaoratechnologies.in</small></span></a>
+</div>
+<div class="dialog-actions"><button class="button primary" id="helpStartDesigningBtn" type="button">Start designing</button></div>
+</dialog>
+<dialog class="data-view-dialog" id="dataViewDialog">
+<div class="dialog-head data-view-head"><div><h2>Data View</h2><p>Each product can use a barcode, a QR code, or both together. Enter separate barcode and QR values for every row.</p><small class="data-view-keyboard-hint"><span class="shortcut-group"><kbd>←</kbd><kbd>→</kbd> move between fields</span><span>•</span><span class="shortcut-group"><kbd>↑</kbd><kbd>↓</kbd> move between rows</span><span>•</span><span class="shortcut-group"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Enter</kbd> new entry</span><span>•</span><span class="shortcut-group"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Delete</kbd> delete row</span><span>•</span><span class="shortcut-group"><kbd>Enter</kbd> apply data</span><span>•</span><span class="shortcut-group"><kbd>Esc</kbd> exit without applying</span></small></div></div>
+<div class="data-view-toolbar">
+<button class="button primary" id="dataViewAddRowBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Add barcode row</button>
+<button class="button subtle qr-row-button" id="dataViewAddQrRowBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM15 13h2v2h-2zM18 13h2v2h-2zM13 16h2v2h-2zM16 16h4v4h-4z"></path></svg>Add QR row</button>
+<button class="button subtle both-row-button" id="dataViewAddBothRowBtn" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v14M6 5v14M9 5v14M13 4h7v7h-7zM13 13h3v3h-3zM17 13h3v7h-7v-3"/></svg>Add Barcode + QR row</button>
+<button class="button subtle" id="dataViewImportBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"></path></svg>Import</button>
+<button class="button subtle" id="dataViewExportBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 5h16"></path></svg>Export CSV</button>
+<span id="dataViewCount">0 records</span>
+</div>
+<div class="data-table-wrap"><table class="data-view-table"><thead><tr>
+<th>#</th><th>Product</th><th>Output</th><th>Barcode value</th><th>Barcode format</th><th>QR content / action</th><th>SKU</th><th>Price</th><th>Brand</th><th>Item</th><th>Batch</th><th>Size</th><th>Colour</th><th>Country</th><th>Status</th><th>Description</th><th>Note</th><th aria-label="Actions"></th>
+</tr></thead><tbody id="dataViewTableBody"></tbody></table></div>
+<div class="dialog-actions data-view-actions"><span class="data-view-locked-note">Enter applies changes. Esc exits without applying.</span><button class="button primary" id="applyDataViewBtn" type="button">Apply data</button></div>
+</dialog>
+<dialog class="custom-canvas-dialog" id="customCanvasDialog">
+<div class="dialog-head"><div><h2>Create a custom barcode design</h2><p>Choose the label size and orientation first, then build it manually from the Insert menu.</p></div><button aria-label="Close" class="icon-button" id="closeCustomCanvasBtn" type="button">×</button></div>
+<div class="custom-canvas-layout">
+<section class="custom-canvas-form">
+<label>Size preset<select id="customCanvasPreset"><option value="custom">Custom size</option><option value="70x40">70 × 40 mm — Product label</option><option value="100x50">100 × 50 mm — Shipping label</option><option value="50x30">50 × 30 mm — Small label</option><option value="50x50">50 × 50 mm — Square sticker</option><option value="58x40">58 × 40 mm — Thermal printer small</option><option value="58x60">58 × 60 mm — Thermal printer medium</option><option value="58x80">58 × 80 mm — Thermal printer receipt</option><option value="88x40">88 × 40 mm — Thermal printer wide</option><option value="88x60">88 × 60 mm — Thermal printer wide medium</option><option value="88x80">88 × 80 mm — Thermal printer wide receipt</option><option value="105x148">105 × 148 mm — A6</option></select></label>
+<fieldset><legend>Orientation</legend><div class="orientation-options"><label><input checked="" name="customCanvasOrientation" type="radio" value="landscape"/><span><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="12" rx="2" width="20" x="2" y="6"></rect></svg>Landscape</span></label><label><input name="customCanvasOrientation" type="radio" value="portrait"/><span><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="20" rx="2" width="12" x="6" y="2"></rect></svg>Portrait</span></label></div></fieldset>
+<div class="two-column"><label>Width (mm)<input id="customCanvasWidth" max="300" min="15" step="0.1" type="number" value="70"/></label><label>Height (mm)<input id="customCanvasHeight" max="300" min="15" step="0.1" type="number" value="40"/></label></div>
+<div class="two-column"><label>Background<input id="customCanvasBackground" type="color" value="#ffffff"/></label><label>Border colour<input id="customCanvasBorderColor" type="color" value="#111111"/></label></div>
+<label class="setting-switch"><span><strong>Show label border</strong><small>Add a visible outer border to the blank canvas.</small></span><input checked="" id="customCanvasBorder" type="checkbox"/></label>
+</section>
+<section class="custom-canvas-preview"><span>Canvas preview</span><div id="customCanvasPreviewShape"></div><small id="customCanvasPreviewSize">70 × 40 mm · Landscape</small></section>
+</div>
+<div class="dialog-actions"><button class="button subtle" id="cancelCustomCanvasBtn" type="button">Cancel</button><button class="button primary" id="createCustomCanvasBtn" type="button">Create blank design</button></div>
+</dialog>
+<dialog class="settings-dialog" id="settingsDialog">
+<div class="dialog-head"><div><h2>Akaora Barcode Studio Settings</h2><p>Personalise the editor. These preferences are stored in this browser.</p></div><button aria-label="Close" class="icon-button" id="closeSettingsDialogBtn" type="button">×</button></div>
+<div class="settings-grid">
+<section><h3>Appearance</h3><label>Theme<select id="settingsThemeInput"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Default zoom<select id="settingsZoomInput"><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select></label></section>
+<section><h3>Editor</h3><label class="setting-switch"><span><strong>Show grid by default</strong><small>Display alignment guides for new projects.</small></span><input checked="" id="settingsGridInput" type="checkbox"/></label><label class="setting-switch"><span><strong>Snap to grid</strong><small>Move selected layers in grid-size steps.</small></span><input id="settingsSnapInput" type="checkbox"/></label><label>Grid size<input id="settingsGridSizeInput" max="60" min="5" type="number" value="20"/></label></section>
+<section><h3>Projects</h3><label class="setting-switch"><span><strong>Auto-save projects</strong><small>Save changes locally after you stop editing.</small></span><input checked="" id="settingsAutosaveInput" type="checkbox"/></label><label>Default barcode format<select id="settingsBarcodeTypeInput"><option value="code128">Code 128</option><option value="ean13">EAN-13</option><option value="upca">UPC-A</option></select></label></section>
+</div>
+<div class="dialog-actions"><button class="button subtle" id="resetSettingsBtn" type="button">Reset Defaults</button><button class="button primary" id="saveSettingsBtn" type="button">Save Settings</button></div>
+</dialog>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<script src="qrcode-local.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

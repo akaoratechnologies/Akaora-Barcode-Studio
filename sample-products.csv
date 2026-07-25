@@ -1,0 +1,4 @@
+product,barcode,price,sku,shop name,size,color,batch,country,status
+Akaora Workspace,AKA-000001,₹499,AKA-001,Akaora Workspace,M,Black,BCH-2026-001,Made in India,QC PASSED
+Akaora Inventory,AKA-000002,₹699,AKA-002,Akaora Workspace,L,White,BCH-2026-002,Made in India,QC PASSED
+Akaora POS,AKA-000003,₹899,AKA-003,Akaora Workspace,Standard,Black,BCH-2026-003,Made in India,QC PASSED
