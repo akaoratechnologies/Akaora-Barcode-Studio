@@ -91,3 +91,15 @@ Open `index.html` directly in Chrome or Edge, or host the folder on any static w
 
 ## Barcode + QR records
 Each Data View row supports Barcode only, QR only, or Barcode + QR with separate values. CSV/Excel columns: codeMode, barcodeValue, barcodeType, qrValue.
+
+## Precision Studio v5 - brand redesign
+
+The original supplied app icon is used across the dashboard and editor, with matching favicons, Apple touch icon and PWA assets. `brand.css` contains the navy/electric blue/cyan/amber UI design system and responsive layout adjustments. The underlying label artwork, barcode/QR rendering, saved project schema, selection geometry and export engine are preserved from the Precision Edition. The app supports both light and dark themes. All branding assets are local; the service worker uses a new cache version.
+
+To deploy on GitHub Pages, upload all project files (including `brand.css`, `assets`, and `.github`) to the same repository and location as the previous version. Keep all files together; open `index.html` locally or serve the directory over HTTPS for service worker and PWA support.
+
+## v6.0 — Focus Edition
+
+A task-first, macOS-inspired workspace with the existing Akaora identity. The dashboard has a floating header, searchable template library, category filters and direct quick-start workflows. The editor has a floating tool dock for selection, insertion and switching between data, canvas, properties, layers and assets. Only one inspector is displayed at a time; use Canvas for an uninterrupted editing view. On phones, data and inspector panels occupy the workspace individually. Use **Find a tool** or **Ctrl/Cmd+K** to access every legacy menu action and advanced setting. The Export button collects SVG, PNG, PDF, CSV, print preview, print setup and printing. 
+
+The new `studio.css` and `studio.js` files contain the UI changes. Original barcode and QR rendering, label geometry, export functions, project storage schema and branding assets remain in place. The only change to the old application script is a keyboard-focus guard that prevents canvas text shortcuts from firing while editing form fields or a dialog. The cache name has been bumped to v6; deploy all files together. Browser smoke checks used an isolated in-memory document because this environment blocks local URL navigation. Physical printing, scanability, production hosting, offline service-worker installation and full regression coverage are not independently verified.

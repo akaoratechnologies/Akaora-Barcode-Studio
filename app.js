@@ -1,3 +1,5 @@
+
+function uiIcon(name) { const shapes = {"sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5\"/>", "moon": "<path d=\"M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m3 17 6-6 5 5 3-3 4 4\"/>", "barcode": "<path d=\"M4 4v16M7 4v16M11 4v16M15 4v16M17 4v16M20 4v16\"/>", "text": "<path d=\"M4 5h16M12 5v14M8 19h8\"/>", "shape": "<path d=\"m12 3 9 9-9 9-9-9Z\"/>", "asset": "<path d=\"m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z\"/>", "lock": "<rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M8 10V7a4 4 0 0 1 8 0v3\"/>", "unlock": "<rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M8 10V7a4 4 0 0 1 7.5-2\"/>", "grip": "<path d=\"M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01\"/>", "arrow": "<path d=\"M4 12h16m-6-6 6 6-6 6\"/>"}; return `<svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true">${shapes[name] || shapes.text}</svg>`; }
 'use strict';
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -1485,8 +1487,8 @@ function renderEditorLayers(layers) {
   }
   list.innerHTML = state.currentLayers.map(layer => {
     const layerState = getLayerState(state.template, layer.key);
-    const icon = layer.customType === 'image' || layer.key.includes('image') || layer.key.includes('thumbnail') || layer.key.includes('logo') ? '▧' : layer.key.includes('barcode') ? '▥' : 'T';
-    return `<div class="editor-layer-row ${state.selectedElement === layer.key ? 'active' : ''}" data-layer-row="${escapeHtml(layer.key)}" data-custom-layer="${Boolean(layer.customType)}"><span class="layer-type">${icon}</span><button class="editor-layer-select" type="button" data-layer-select="${escapeHtml(layer.key)}"><strong>${escapeHtml(layer.label)}</strong><small>${escapeHtml(layer.field || layer.key)}</small></button><button class="editor-layer-eye" type="button" data-layer-eye="${escapeHtml(layer.key)}" title="${layerState.visible ? 'Hide' : 'Show'} layer">${layerState.visible ? '◉' : '○'}</button></div>`;
+    const icon = layer.customType === 'image' || layer.key.includes('image') || layer.key.includes('thumbnail') || layer.key.includes('logo') ? uiIcon('image') : layer.key.includes('barcode') ? uiIcon('barcode') : uiIcon('text');
+    return `<div class="editor-layer-row ${state.selectedElement === layer.key ? 'active' : ''}" data-layer-row="${escapeHtml(layer.key)}" data-custom-layer="${Boolean(layer.customType)}"><span class="layer-type">${icon}</span><button class="editor-layer-select" type="button" data-layer-select="${escapeHtml(layer.key)}"><strong>${escapeHtml(layer.label)}</strong><small>${escapeHtml(layer.field || layer.key)}</small></button><button class="editor-layer-eye" type="button" data-layer-eye="${escapeHtml(layer.key)}" title="${layerState.visible ? 'Hide' : 'Show'} layer">${layerState.visible ? ICONS.eye : ICONS.eyeOff}</button></div>`;
   }).join('');
   $$('[data-layer-select]', list).forEach(button => button.addEventListener('click', () => { selectLayer(button.dataset.layerSelect); switchInspectorPanel('props'); }));
   $$('[data-layer-eye]', list).forEach(button => button.addEventListener('click', event => {
@@ -1544,7 +1546,11 @@ function renderSelectionHandles() {
       state.resize = {
         key:state.selectedElement, handle:name, startX:point.x, startY:point.y,
         width:w, height:h, originalX:layer.x, originalY:layer.y,
-        originalScaleX:layer.scaleX, originalScaleY:layer.scaleY
+        originalScaleX:layer.scaleX, originalScaleY:layer.scaleY,
+        anchorX:name.includes('w') ? x+w : x,
+        anchorY:name.includes('n') ? y+h : y,
+        pivotX:Number(layer.x)+groupPivot(key,svg).x,
+        pivotY:Number(layer.y)+groupPivot(key,svg).y
       };
     });
     overlay.appendChild(handle);
@@ -1677,10 +1683,10 @@ window.addEventListener('pointermove', event => {
     if (handle.includes('n')) factorY = (state.resize.height - dy) / state.resize.height;
     if (handle === 'n' || handle === 's') factorX = 1;
     if (handle === 'e' || handle === 'w') factorY = 1;
-    layer.scaleX = Math.max(10, Math.min(500, Math.round(state.resize.originalScaleX * factorX)));
-    layer.scaleY = Math.max(10, Math.min(500, Math.round(state.resize.originalScaleY * factorY)));
-    if (handle.includes('e') || handle.includes('w')) layer.x = Math.round(state.resize.originalX + dx / 2);
-    if (handle.includes('n') || handle.includes('s')) layer.y = Math.round(state.resize.originalY + dy / 2);
+    layer.scaleX = Math.max(10, Math.min(500, Math.round(state.resize.originalScaleX * factorX * 1000)/1000));
+    layer.scaleY = Math.max(10, Math.min(500, Math.round(state.resize.originalScaleY * factorY * 1000)/1000));
+    if (handle.includes('e') || handle.includes('w')) layer.x = state.resize.originalX + (Number.isFinite(state.resize.anchorX) ? (state.resize.anchorX-state.resize.pivotX)*(1-layer.scaleX/state.resize.originalScaleX) : dx/2);
+    if (handle.includes('n') || handle.includes('s')) layer.y = state.resize.originalY + (Number.isFinite(state.resize.anchorY) ? (state.resize.anchorY-state.resize.pivotY)*(1-layer.scaleY/state.resize.originalScaleY) : dy/2);
     $('#layerScaleXInput').value = layer.scaleX;
     $('#layerScaleYInput').value = layer.scaleY;
     $('#layerScaleXNumber').value = layer.scaleX;
@@ -3027,16 +3033,16 @@ function setApplicationTheme(theme, options = {}) {
     button.title = `Switch to ${nextTheme} mode`;
   }
   if (label) label.textContent = normalized === 'dark' ? 'Light' : 'Dark';
-  if (icon) icon.textContent = normalized === 'dark' ? '☀' : '☾';
+  if (icon) icon.innerHTML = uiIcon(normalized === 'dark' ? 'sun' : 'moon');
   const dashboardThemeButton = $('#dashboardThemeToggle');
   const dashboardThemeIcon = $('#dashboardThemeIcon');
   if (dashboardThemeButton) {
     dashboardThemeButton.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
     dashboardThemeButton.title = `Switch to ${nextTheme} mode`;
   }
-  if (dashboardThemeIcon) dashboardThemeIcon.textContent = normalized === 'dark' ? '☀' : '☾';
+  if (dashboardThemeIcon) dashboardThemeIcon.innerHTML = uiIcon(normalized === 'dark' ? 'sun' : 'moon');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeMeta) themeMeta.content = normalized === 'dark' ? '#000000' : '#f5f5f7';
+  if (themeMeta) themeMeta.content = normalized === 'dark' ? '#0b1428' : '#eaf0f8';
   if (options.persist !== false) {
     try { localStorage.setItem('akaoraBarcodeTheme', normalized); } catch {}
   }
@@ -3125,6 +3131,7 @@ function showDashboard(options = {}) {
 }
 
 function showEditor(panelName = 'products') {
+  setMobilePane('canvas');
   document.body.classList.remove('dashboard-active');
   document.body.classList.add('editor-active');
   switchPanel(panelName);
@@ -3195,7 +3202,7 @@ function renderDashboardTemplates() {
     const category = dashboardTemplateMeta[template.id]?.category || 'retail';
     return `<button class="dashboard-template-card" data-orientation="${template.orientation||(template.size[1]>template.size[0]?'portrait':'landscape')}" type="button" data-dashboard-template="${escapeHtml(template.id)}" aria-label="Open ${escapeHtml(template.name)} template">
       <span class="dashboard-template-thumb"><span class="dashboard-template-category">${escapeHtml(dashboardCategoryLabel(category))}</span>${dashboardTemplateThumbnail(template)}</span>
-      <span class="dashboard-template-info"><span><strong>${escapeHtml(template.name)}</strong><small>${escapeHtml(template.hint)}</small></span><span class="template-open-icon">→</span></span>
+      <span class="dashboard-template-info"><span><strong>${escapeHtml(template.name)}</strong><small>${escapeHtml(template.hint)}</small></span><span class="template-open-icon">${uiIcon('arrow')}</span></span>
     </button>`;
   }).join('');
 
@@ -3547,9 +3554,9 @@ renderEditorLayers = function(layers){
   const panelOrder=[...state.currentLayers].reverse();
   list.innerHTML=panelOrder.map(layer=>{
     const s=getLayerState(state.template,layer.key);
-    const icon=layer.customType==='image'||layer.key.includes('image')||layer.key.includes('thumbnail')||layer.key.includes('logo')?'▧':layer.customType==='barcode'||layer.key.includes('barcode')?'▥':layer.customType==='asset'?'✦':layer.customType==='shape'?'◇':'T';
+    const icon=layer.customType==='image'||layer.key.includes('image')||layer.key.includes('thumbnail')||layer.key.includes('logo')?uiIcon('image'):layer.customType==='barcode'||layer.key.includes('barcode')?uiIcon('barcode'):layer.customType==='asset'?uiIcon('asset'):layer.customType==='shape'?uiIcon('shape'):uiIcon('text');
     const active=chosen.includes(layer.key); const locked=isLayerLocked(layer.key);
-    return `<div class="editor-layer-row organized-row ${state.selectedElement===layer.key?'active':''} ${active?'multi-active':''} ${locked?'locked':''}" draggable="true" data-layer-row="${escapeHtml(layer.key)}"><button class="layer-drag-handle" type="button" title="Drag to reorder" aria-label="Drag ${escapeHtml(layer.label)}">⋮⋮</button><span class="layer-type">${icon}</span><button class="editor-layer-select" type="button" data-layer-select="${escapeHtml(layer.key)}"><strong>${escapeHtml(layerDisplayName(layer.key,layer.label))}</strong><small>${escapeHtml(layer.field||layer.customType||layer.key)}</small></button><span class="layer-actions"><button class="layer-action" type="button" data-layer-lock="${escapeHtml(layer.key)}" title="${locked?'Unlock':'Lock'} layer">${locked?'🔒':'🔓'}</button><button class="layer-action" type="button" data-layer-eye="${escapeHtml(layer.key)}" title="${s.visible?'Hide':'Show'} layer">${s.visible?ICONS.eye:ICONS.eyeOff}</button><button class="layer-action delete" type="button" data-layer-delete="${escapeHtml(layer.key)}" title="Delete layer">${ICONS.trash}</button></span></div>`;
+    return `<div class="editor-layer-row organized-row ${state.selectedElement===layer.key?'active':''} ${active?'multi-active':''} ${locked?'locked':''}" draggable="true" data-layer-row="${escapeHtml(layer.key)}"><button class="layer-drag-handle" type="button" title="Drag to reorder" aria-label="Drag ${escapeHtml(layer.label)}">${uiIcon('grip')}</button><span class="layer-type">${icon}</span><button class="editor-layer-select" type="button" data-layer-select="${escapeHtml(layer.key)}"><strong>${escapeHtml(layerDisplayName(layer.key,layer.label))}</strong><small>${escapeHtml(layer.field||layer.customType||layer.key)}</small></button><span class="layer-actions"><button class="layer-action" type="button" data-layer-lock="${escapeHtml(layer.key)}" title="${locked?'Unlock':'Lock'} layer">${uiIcon(locked?'lock':'unlock')}</button><button class="layer-action" type="button" data-layer-eye="${escapeHtml(layer.key)}" title="${s.visible?'Hide':'Show'} layer">${s.visible?ICONS.eye:ICONS.eyeOff}</button><button class="layer-action delete" type="button" data-layer-delete="${escapeHtml(layer.key)}" title="Delete layer">${ICONS.trash}</button></span></div>`;
   }).join('');
   $$('[data-layer-select]',list).forEach(button=>button.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey)toggleLayerSelection(button.dataset.layerSelect);else setSelection([button.dataset.layerSelect],button.dataset.layerSelect);renderPreview();}));
   $$('[data-layer-eye]',list).forEach(button=>button.addEventListener('click',event=>{event.stopPropagation();const key=button.dataset.layerEye;const s=getLayerState(state.template,key);s.visible=!s.visible;setDesignDirty(true);renderPreview();}));
@@ -3594,7 +3601,9 @@ function getElementSvgBounds(svg, element){
   try{
     const bbox=element.getBBox();
     if(!bbox||!isFinite(bbox.x)||!isFinite(bbox.y)||!bbox.width||!bbox.height) return null;
-    const matrix=(typeof element.getCTM==='function'&&element.getCTM())||(typeof element.getScreenCTM==='function'&&element.getScreenCTM());
+    const rootMatrix=svg.getScreenCTM();
+    const elementMatrix=element.getScreenCTM();
+    const matrix=rootMatrix && elementMatrix ? rootMatrix.inverse().multiply(elementMatrix) : null;
     if(!matrix){
       return {x:bbox.x,y:bbox.y,w:bbox.width,h:bbox.height};
     }
@@ -3617,6 +3626,12 @@ function getElementSvgBounds(svg, element){
   }
 }
 
+function groupPivot(key,svg){
+  const group=$$('g[data-element]',svg).find(item=>item.dataset.element===key);
+  const list=group?.transform?.baseVal;
+  const matrix=list && list.numberOfItems>1 ? list.getItem(1).matrix : null;
+  return {x:matrix?.e||0,y:matrix?.f||0};
+}
 renderSelectionHandles=function(){
   const svg=$('#previewMount svg');
   if(!svg||state.editorTool!=='select')return;
@@ -3700,7 +3715,11 @@ renderSelectionHandles=function(){
         originalX:layer.x,
         originalY:layer.y,
         originalScaleX:layer.scaleX,
-        originalScaleY:layer.scaleY
+        originalScaleY:layer.scaleY,
+        anchorX:name.includes('w') ? x+w : x,
+        anchorY:name.includes('n') ? y+h : y,
+        pivotX:Number(layer.x)+groupPivot(key,svg).x,
+        pivotY:Number(layer.y)+groupPivot(key,svg).y
       };
     });
     overlay.appendChild(handle);
@@ -4316,7 +4335,7 @@ function initInlineTextEditing() {
   }, true);
   document.addEventListener('keydown', event => {
     if (!document.body.classList.contains('editor-active')) return;
-    if (event.target?.classList?.contains('inline-canvas-text-editor')) return;
+    if (event.target?.classList?.contains('inline-canvas-text-editor') || event.target?.closest?.('dialog, input, textarea, select, button, [contenteditable=true]')) return;
     if ((event.key === 'Enter' || event.key === 'F2') && state.selectedElement) {
       const target = getEditableTextTarget(state.selectedElement);
       if (target) {
@@ -4381,3 +4400,10 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     });
   });
 }
+
+function setMobilePane(pane) {
+  document.body.dataset.mobilePane = pane;
+  document.querySelectorAll('[data-mobile-pane]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mobilePane === pane)));
+  if (pane === 'canvas') requestAnimationFrame(() => { if (document.body.classList.contains('editor-active')) renderPreview(); });
+}
+document.querySelectorAll('[data-mobile-pane]').forEach(button => button.addEventListener('click', () => setMobilePane(button.dataset.mobilePane)));
